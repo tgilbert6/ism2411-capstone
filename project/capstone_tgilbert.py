@@ -28,7 +28,6 @@ df.info()
 print(df.isnull().sum())
 
 # ── 2. CLEAN ──────────────────────────────────────────────────
-# Document every decision with a comment explaining WHY.
 
 # Data quality issues:
 #
@@ -67,7 +66,7 @@ print(df.isnull().sum())
 df.columns = df.columns.str.lower().str.replace(" ", "_")
 
 # Drop rows missing essential identifiers
-# Reason: cannot attribute revenue without an invoice date
+# Reason: cannot attribute amount paid without an invoice date
 df = df.dropna(subset=["invoice_date"])
 
 # Parse invoice_date — coerce bad dates to NaT
@@ -78,7 +77,7 @@ df["amount"] = df["amount"].str.replace("$", "", regex=False)
 df["amount"] = df["amount"].str.replace(",", "", regex=False).astype(float)
 
 # Exclude credit memos (negative amount)
-# Reason: question focuses on invoice totals; returns analyzed separately
+# Reason: question focuses on invoice totals; credit memos analyzed separately
 df = df[df["amount"] >= 0]
 
 # Remove impossible values that describe() reveals
@@ -146,6 +145,7 @@ plt.ylim(bottom=-2)
 plt.tight_layout()
 plt.savefig("project/charts/question_1.png", dpi=375)
 plt.show()
+print("Graph output at project/charts/question_1.png")
 
 # There is a low correlation (r=0.3) between the time it takes to pay and the amount. So, it seems like the amount it costs is not really a factor in how
 # long it takes to pay.
@@ -183,6 +183,7 @@ plt.ylabel("Amount paid ($, in thousands)")
 plt.tight_layout()
 plt.savefig("project/charts/question_2.png", dpi=375)
 plt.show()
+print("Graph output at project/charts/question_2.png")
 
 # There is an extremely low correlation (r=-0.13) between the number of invoices a vendor has and the amount paid to them in total.
 
@@ -208,6 +209,7 @@ plt.ylabel("Amount paid ($, in thousands)")
 plt.tight_layout()
 plt.savefig("project/charts/question_3", dpi=375)
 plt.show()
+print("Graph output at project/charts/question_3.png")
 
 # January was the month with the highest amount paid, at somewhere around $2,800,000.
 # December was around $2,500,000, with the other months averaging around $1,500,000.
